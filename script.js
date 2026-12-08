@@ -15,8 +15,13 @@ if ('IntersectionObserver' in window) {
   const whatsappFloat = document.querySelector('.whatsapp-float');
   const endZones = document.querySelectorAll('.contact-section, footer');
   if (whatsappFloat && endZones.length) {
+    const visibleEndZones = new Set();
     const endObserver = new IntersectionObserver((entries) => {
-      whatsappFloat.classList.toggle('is-hidden', entries.some((entry) => entry.isIntersecting));
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleEndZones.add(entry.target);
+        else visibleEndZones.delete(entry.target);
+      });
+      whatsappFloat.classList.toggle('is-hidden', visibleEndZones.size > 0);
     }, { threshold: 0.08 });
     endZones.forEach((zone) => endObserver.observe(zone));
   }

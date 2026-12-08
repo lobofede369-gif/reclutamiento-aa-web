@@ -221,3 +221,14 @@ h1 em::after { bottom: .02em; height: .09em; }
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Segunda corrección de acabado */
+.hero { grid-template-columns: 1.16fr .84fr; }
+h1 { max-width: 720px; font-size: clamp(2.9rem,5vw,4.45rem); }
+.process-grid li { padding: 26px; }
+.process-grid span { margin-bottom: 22px; }
+.process-grid h3 { min-height: 2.75em; margin-bottom: 12px; }
+.contact-notes { display: grid; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; color: rgba(255,255,255,.86); font-weight: 700; }
+.contact-notes li::before { content: "✓"; margin-right: 10px; color: #9de7ee; }
+@media (max-width: 920px) { .hero { grid-template-columns: 1fr; } }
