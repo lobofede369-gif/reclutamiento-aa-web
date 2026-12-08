@@ -8,9 +8,18 @@ if ('IntersectionObserver' in window) {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -32px 0px' });
 
   revealItems.forEach((item) => observer.observe(item));
+
+  const whatsappFloat = document.querySelector('.whatsapp-float');
+  const endZones = document.querySelectorAll('.contact-section, footer');
+  if (whatsappFloat && endZones.length) {
+    const endObserver = new IntersectionObserver((entries) => {
+      whatsappFloat.classList.toggle('is-hidden', entries.some((entry) => entry.isIntersecting));
+    }, { threshold: 0.08 });
+    endZones.forEach((zone) => endObserver.observe(zone));
+  }
 } else {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
